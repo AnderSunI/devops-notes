@@ -13,7 +13,7 @@
 | [Bash Hackers Wiki](https://wiki.bash-hackers.org/) | Глубокое погружение в bash, тонны примеров и подводных камней. |
 | [DigitalOcean Linux Tutorials](https://www.digitalocean.com/community/tags/linux) | Практические гайды по настройке серверов, сетей, безопасности. |
 | [Arch Wiki](https://wiki.archlinux.org/) | Лучшая документация по Linux вообще. Даже если не используешь Arch, здесь находят решения. |
-| [Explain Shell](https://explainshell.com/) | Вставляешь команду — получаешь разбор каждого аргумента. |
+| [Explain Shell](https://explainshell.com/) | Объясняет назначение каждого аргумента команды. |
 | [Ubuntu Server Guide](https://ubuntu.com/server/docs) | Официальная документация по Ubuntu Server (наша основная ОС). |
 
 ---
@@ -45,10 +45,10 @@
 
 | Ресурс | Описание |
 |--------|----------|
-| [Pro Git Book](https://git-scm.com/book/en/v2) | Официальная книга (бесплатно). Вторая глава — основы, третья — ветвление. |
+| [Pro Git Book](https://git-scm.com/book/en/v2) | Официальная книга (бесплатно). Во второй главе основы, в третьей ветвление. |
 | [GitHub Education Cheat Sheet](https://education.github.com/git-cheat-sheet-education.pdf) | Краткая шпаргалка от GitHub. |
 | [Atlassian Git Tutorials](https://www.atlassian.com/git/tutorials) | Отличные туториалы с картинками. |
-| [Git Flight Rules](https://github.com/k88hudson/git-flight-rules) | «Что делать, если…» — сценарии исправления ошибок. |
+| [Git Flight Rules](https://github.com/k88hudson/git-flight-rules) | Сценарии исправления ошибок Git. |
 
 ---
 
@@ -78,15 +78,15 @@
 
 ## 📌 Мои собственные репозитории
 
-- [devops-notes](https://github.com/AnderSunI/devops-notes) — шпаргалки, которые ты ведёшь.
-- [dnd-trader](https://github.com/AnderSunI/dnd-trader) — пет-проект, генератор торговцев для D&D.
+- [devops-notes](https://github.com/AnderSunI/devops-notes) (мои шпаргалки).
+- [dnd-trader](https://github.com/AnderSunI/dnd-trader) (мой проект для D&D, начатый как генератор торговцев).
 
 ---
 
 ## 💡 Как пользоваться
 
 - Добавляй ссылки по мере изучения.
-- Если какая-то перестала быть полезной — удаляй.
+- Устаревшие ссылки удаляю.
 - Периодически пересматривай, чтобы не забывать, где что лежит.
 
 > Собрано и проверено в процессе работы над dnd-trader и изучения DevOps.
