@@ -1,5 +1,17 @@
 # Сети и Windows-инфраструктура
 
+## Если нет связи
+
+1. Есть линк? Проверяем кабель, интерфейс, состояние порта.
+2. Есть правильный IP и шлюз? Windows: `ipconfig /all`. Linux: `ip -br addr`, `ip route`.
+3. Работает DNS? `Resolve-DnsName example.com` или `getent hosts example.com`.
+4. Доступен нужный порт? `Test-NetConnection <host> -Port 443`. Даже при успешном ping приложение может быть недоступно.
+
+**Если не работает доменный вход:** обязательно проверить DNS, доступность контроллера домена и время. Если вход работает, но политика не применяется, смотрим `gpresult /r`.
+
+<details>
+<summary>Подробный справочник и примеры</summary>
+
 Шпаргалка для диагностики и собеседования. Все адреса условные; это не описание рабочей сети.
 
 | Механизм | Что делает |
@@ -62,3 +74,5 @@ whoami /groups
 Стенд с одним DC, клиентом и отдельной сетью: IP вручную и через DHCP; правильный/неправильный DNS; проверить поиск DC; создать OU/группу, применить одну GPO, посмотреть gpresult; безопасно смоделировать потерю доступа на одноразовой VM, вернуть конфигурацию. Не устраивать отказ в рабочей инфраструктуре.
 
 Источники: [AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview), [DNS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/dns-and-ad-ds), [Kerberos](https://learn.microsoft.com/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance), [EAP-TLS](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/certificate-requirements-eap-tls-peap).
+
+</details>
