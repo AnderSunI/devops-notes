@@ -90,3 +90,14 @@
 - Периодически пересматривай, чтобы не забывать, где что лежит.
 
 > Собрано и проверено в процессе работы над dnd-trader и изучения DevOps.
+
+## Официальные источники для практических кейсов (декабрь 2026)
+
+- [Git merge и fast-forward](https://git-scm.com/docs/git-merge), [GitHub: хранение учётных данных](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git).
+- [Docker Compose plugin](https://docs.docker.com/compose/install/linux/), [build context](https://docs.docker.com/build/concepts/context/), [Docker disk usage](https://docs.docker.com/reference/cli/docker/system/df/), [очистка объектов](https://docs.docker.com/engine/manage-resources/pruning/).
+- [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), [защита веток](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+- [Render: free services](https://render.com/docs/free), [deploy](https://render.com/docs/deploys), [health checks](https://render.com/docs/health-checks), [rollback](https://render.com/docs/rollbacks).
+- [Microsoft Learn: AD DS и DNS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/dns-and-ad-ds), [Kerberos troubleshooting](https://learn.microsoft.com/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance), [EAP-TLS](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/certificate-requirements-eap-tls-peap).
+- [Debian: dpkg FAQ](https://wiki.debian.org/Teams/Dpkg/FAQ), [wipefs](https://www.man7.org/linux/man-pages/man8/wipefs.8.html), [Linux kernel parameters](https://docs.kernel.org/admin-guide/kernel-parameters.html).
+
+Старые учебные ссылки выше сохранены как историческая подборка; доступность всех внешних ресурсов не проверялась.

@@ -1,4 +1,6 @@
-# Шпаргалка по Windows (для боевых будней)
+# Windows и PowerShell — шпаргалка
+
+> На рабочем оборудовании сначала диагностика и разрешение на изменение. Примеры с AD, дисками и реестром предназначены для согласованной лаборатории. Не хранить реальные пароли и учётные записи в командной истории или Git.
 
 ## 📁 Навигация и работа с файлами (cmd)
 
@@ -51,8 +53,8 @@
 Команда | Что делает | Пример
 ---|---|---
 `Get-ADUser -Filter *` | Получить всех пользователей | `Get-ADUser -Filter * -Properties *`
-`New-ADUser` | Создать нового пользователя | `New-ADUser -Name "Иванов Иван" -SamAccountName i.ivanov -UserPrincipalName i.ivanov@lab.local -Enabled $true -AccountPassword (ConvertTo-SecureString "P@ssw0rd" -AsPlainText -Force)`
-`Remove-ADUser <логин>` | Удалить пользователя | `Remove-ADUser i.ivanov -Confirm:$false`
+`New-ADUser` | Создать нового пользователя | `New-ADUser -Name "Иванов Иван" -SamAccountName i.ivanov -UserPrincipalName i.ivanov@lab.local -Enabled $true -AccountPassword (Read-Host "Пароль лабораторного пользователя" -AsSecureString)`
+`Remove-ADUser <логин>` | Удалить пользователя | `Remove-ADUser -Identity i.ivanov -WhatIf`
 `Get-ADGroup -Filter *` | Получить все группы | `Get-ADGroup -Filter "Name -like 'Dept*'"`
 `Add-ADGroupMember` | Добавить пользователя в группу | `Add-ADGroupMember -Identity "Dept_IT" -Members i.ivanov`
 `Get-ADComputer -Filter *` | Получить все компьютеры в домене | `Get-ADComputer -Filter "Name -like 'PC*'"`
@@ -74,10 +76,10 @@
 Команда | Что делает | Пример
 ---|---|---
 `diskmgmt.msc` | Открыть оснастку "Управление дисками" | (запуск из командной строки)
-`diskpart` | Утилита командной строки для работы с дисками | `list disk`, `select disk 0`, `clean` (ОЧЕНЬ ОСТОРОЖНО!)
+`diskpart` | Утилита командной строки для работы с дисками | `list disk` — просмотр; `clean` уничтожает структуру разделов выбранного диска, не использовать без отдельной проверки и backup.
 `Get-Disk` (PowerShell) | Просмотр дисков | `Get-Disk \| Where-Object {$_.OperationalStatus -eq "Online"}`
-`New-Partition` (PowerShell) | Создать раздел | `New-Partition -DiskNumber 0 -UseMaximumSize -DriveLetter D`
-`Format-Volume` (PowerShell) | Форматировать том | `Format-Volume -DriveLetter D -FileSystem NTFS -NewFileSystemLabel "Data"`
+`New-Partition` (PowerShell) | Создать раздел | Только для проверенного пустого лабораторного диска; сначала `Get-Disk`.
+`Format-Volume` (PowerShell) | Форматировать том | Только для правильно выбранного тестового тома, данные будут потеряны.
 `Get-Volume` (PowerShell) | Просмотр томов | `Get-Volume -DriveLetter C`
 
 ## 🚀 Групповые политики (GPO)
@@ -96,7 +98,7 @@
 ---|---|---
 `Set-ExecutionPolicy RemoteSigned -Scope Process` | Разрешить запуск скриптов для текущей сессии PowerShell | Выполнять перед запуском `.ps1` скриптов.
 `Add-WindowsCapability -Name Rsat.ActiveDirectory.DS-LDS.Tools... -Online` | Установка средств удалённого администрирования (RSAT) для AD на сервере |
-`ConvertTo-SecureString <строка> -AsPlainText -Force` | Преобразовать пароль в безопасную строку для командлетов AD |
+`ConvertTo-SecureString <строка> -AsPlainText -Force` | Преобразовать строку в SecureString; AsPlainText не избавляет от утечки исходного литерала. Для интерактивного ввода Read-Host -AsSecureString. |
 `Out-File -FilePath <путь> -Append` | Добавить строку в конец файла (для логов) | `"Лог: операция выполнена" \| Out-File -FilePath C:\log.txt -Append`
 `Start-Transcript -Path <путь>` | Начать запись всего, что выводится в консоль, в лог-файл (полезно для отладки скриптов) |
 
@@ -104,8 +106,8 @@
 
 Проблема | Причина | Решение
 ---|---|---
-`Access is denied` при создании пользователя | Скрипт запущен без прав администратора домена | Запустить PowerShell от имени администратора домена (`LAB\Administrator`).
-`The password does not meet the requirements` | Пароль не соответствует политике сложности домена | Временно ослабить политику паролей или генерировать более сложный пароль.
+`Access is denied` при создании пользователя | Скрипт запущен без прав администратора домена | Проверить делегированные права и целевой OU. Использовать только необходимые разрешения, не повышать права вслепую.
+`The password does not meet the requirements` | Пароль не соответствует политике сложности домена | Сформировать пароль, соответствующий действующей политике. Не ослаблять доменную политику ради одного теста.
 Скрипт падает с ошибками про `-GivenName` | Неправильный перенос строк в команде `New-ADUser` | Сделать команду одной длинной строкой или расставить бэктики `` ` `` в конце строк.
 Не работают политики для Edge | Нет ADMX-шаблонов Edge на сервере | Скачать и установить административные шаблоны Microsoft Edge.
 Политика не применяется на клиенте | Не перелогинился или не та ветка GPO | Проверить `gpresult /r`. Применить политику к правильной OU (пользователи/компьютеры).
@@ -114,7 +116,7 @@
 
 Действие | Команда (PowerShell)
 ---|---
-Сбросить пароль пользователя | `Set-ADAccountPassword -Identity <логин> -NewPassword (ConvertTo-SecureString "НовыйПароль123" -AsPlainText -Force)`
+Сбросить пароль пользователя | `Set-ADAccountPassword -Identity <логин> -NewPassword (Read-Host "Новый пароль" -AsSecureString)`
 Включить учётную запись | `Enable-ADAccount -Identity <логин>`
 Отключить учётную запись | `Disable-ADAccount -Identity <логин>`
 Разблокировать учётную запись | `Unlock-ADAccount -Identity <логин>`
@@ -125,3 +127,17 @@
 *   `history` — алиас для `Get-History`.
 *   Стрелки вверх/вниз — прокрутка ранее введённых команд.
 *   `Ctrl+R` — поиск по истории команд (как в Linux).
+
+## Быстрая диагностика системного инженера
+
+- `Get-ComputerInfo`, `Get-CimInstance Win32_OperatingSystem`: версия системы, разрядность, окружение.
+- `Get-Command git,node,python,docker -ErrorAction SilentlyContinue`: какие команды действительно доступны в текущем PowerShell. Если Docker есть на Ubuntu VM, это не означает, что он установлен в Windows.
+- `Get-WinEvent -LogName System -MaxEvents 40`: недавние системные события. Смотреть время, provider, ID, конкретный текст, а не только красный значок.
+- `Get-Service`, `Get-Process`: живы ли процессы/службы. Не перезапускать без локализации причины.
+- `pnputil /enum-devices /problem`: проблемные PnP-устройства (поддержка опций зависит от версии Windows; сверить `pnputil /?`). Журнал установки драйверов: `C:\Windows\INF\setupapi.dev.log`.
+- Диспетчер задач → Память: доступно, committed/limit, paged/non-paged pool. Кеш или заполненная ОЗУ сами по себе не доказывают утечку; сравнивать в двух режимах.
+- `whoami`, `whoami /groups`: текущая учётная запись и группы. Не публиковать вывод со служебными именами/ID.
+- `w32tm /query /status`, `klist`: время и Kerberos-билеты. Рассинхрон времени может вызвать отказ входа даже при правильном пароле.
+- `gpresult /r`: фактически применённые политики. GPO существует в консоли ≠ клиент её получил.
+
+[Сети и домен](network-notes.md) · [Microsoft: диагностика Kerberos](https://learn.microsoft.com/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance) · [Безопасный ввод пароля](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/read-host).
